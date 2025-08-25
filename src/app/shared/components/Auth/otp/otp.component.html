@@ -1,0 +1,31 @@
+<!-- otp.component.html -->
+<div class="otp-wrapper">
+  <div class="otp-inputs">
+    <input
+      *ngFor="let d of digits; let i = index; trackBy: trackByIndex"
+      #otpInput
+      class="otp-box"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      [disabled]="disabled"
+      maxlength="1"
+      (input)="onInput($event, i)"
+      (keydown)="onKeyDown($event, i)"
+      (paste)="onPaste($event, i)"
+      [type]="mask ? 'password' : 'text'"
+      [attr.aria-label]="'OTP digit ' + (i + 1)"
+    />
+  </div>
+  <div class="resend-row">
+    <span>Didn't receive it? </span>
+    <button
+      type="button"
+      class="resend-link"
+      (click)="onResend()"
+      [disabled]="disabled"
+      aria-label="Resend OTP"
+    >
+      Resend Now
+    </button>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<section>
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="logo">
+        <img src="./assets/login/Logo.png" alt="Alma" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="auth-form">
+      <form
+        class="form-container"
+        (ngSubmit)="onSubmit()"
+        [formGroup]="resetForm"
+      >
+        <div class="form-header">
+          <h1 class="header-title">OTP Verification</h1>
+          <p class="header-subtitle">
+            Enter the 6-digit code sent to your registered email <br />
+            Enter Email here
+          </p>
+        </div>
+
+        <div class="form-group-container">
+          <div class="form-group">
+            <app-otp
+              [length]="6"
+              [mask]="false"
+              [disabled]="isSending"
+              (valueChange)="onOtpChange($event)"
+              (completed)="verify($event)"
+              (resend)="onResend()"
+            >
+            </app-otp>
+            <div
+              class="error"
+              *ngIf="
+                resetForm.get('otp')?.invalid && resetForm.get('otp')?.touched
+              "
+            >
+              <span *ngIf="resetForm.get('otp')?.errors?.['required']"
+                >Code is required.</span
+              >
+              <span *ngIf="resetForm.get('otp')?.errors?.['pattern']"
+                >Enter a 6-digit code.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="btn submit-btn"
+          [disabled]="resetForm.invalid"
+          type="submit"
+        >
+          VERIFY CODE
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

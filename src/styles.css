@@ -1,1 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex/IBMPlexSans-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;   /* يتيح كل الأوزان */
+  font-stretch: 75% 100%; /* يتيح condensed/expanded */
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/ibm-plex/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
+  font-style: italic;
+}
+
+
+
+html,
+body {
+  height: 100%;
+
+}
+
+body {
+  background-color: #F6F8FA;
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+}
